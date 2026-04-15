@@ -1,0 +1,8 @@
+build/
+assets/fonts/
+
+.idea/
+.dart_tool/
+*.log
+
+.DS_Store
