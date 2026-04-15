@@ -1,6 +1,6 @@
-import '../_http/_stub/_file_decoder_stub.dart'
-    if (dart.library.html) '../_http/_html/_file_decoder_html.dart'
-    if (dart.library.io) '../_http/_io/_file_decoder_io.dart' as decoder;
+import '../http/stub/file_decoder_stub.dart'
+    if (dart.library.js_interop) '../http/html/file_decoder_html.dart'
+    if (dart.library.io) '../http/io/file_decoder_io.dart';
 import '../request/request.dart';
 
 class MultipartFile {
@@ -8,9 +8,9 @@ class MultipartFile {
     dynamic data, {
     required this.filename,
     this.contentType = 'application/octet-stream',
-  }) : _bytes = decoder.fileToBytes(data) {
+  }) : _bytes = fileToBytes(data) {
     _length = _bytes.length;
-    _stream = BodyBytesStream.fromBytes(_bytes);
+    _stream = _bytes.toStream();
   }
 
   final List<int> _bytes;

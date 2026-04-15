@@ -43,7 +43,7 @@ void main() {
               title: 'title',
               message: "message",
               onTap: (_) {
-                print('snackbar tapped');
+                debugPrint('snackbar tapped');
               },
               shouldIconPulse: true,
               icon: const Icon(Icons.alarm),

@@ -11,7 +11,7 @@ void main() {
     );
 
     Get.defaultDialog(
-        onConfirm: () => print("Ok"),
+        onConfirm: () => debugPrint("Ok"),
         middleText: "Dialog made in 3 lines of code");
 
     await tester.pumpAndSettle();
